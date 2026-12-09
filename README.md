@@ -1,32 +1,17 @@
 # panelVI
 
-iST gene panel selection with sparse hierarchical scANVI. The workflow
+Imaging spatial transcriptomics gene panel selection with sparse hierarchical scANVI. The workflow
 pretrains scVI, learns gene gates with subclass and cluster supervision, and
 selects a panel using gate scores or a greedy Spearman redundancy penalty.
 
-The distribution is named `panelVI`; the Python import package is `panelvi`.
-The API uses functions and keyword arguments. There is no command-line parser.
 
 ## Installation
 
 Use Python 3.12 or newer.
 
 ```bash
-python -m pip install .
+pip install panelVI
 ```
-
-For development, use `python -m pip install -e .`. To include Jupyter, install
-`python -m pip install '.[notebook]'`.
-
-For the Linux CUDA 12.9 PyTorch build used by the pyproject.toml file, install Torch
-before installing panelVI:
-
-```bash
-python -m pip install --index-url https://download.pytorch.org/whl/cu129 torch
-python -m pip install .
-```
-
-Training retains the original CPU fallback when CUDA is unavailable.
 
 ## Prepare a collection and select a panel
 
@@ -63,13 +48,12 @@ explicit `zarr_path` does not follow the default naming scheme, pass the returne
 
 The count matrix is read from `adata.X`, or from the layer specified by `layer`.
 By default, `adata.obs` must contain `feature_matrix_label`, `class`, `subclass`,
-and `cluster`: adapt the keyword arguments to your data. Gene names come from
+and `cluster`. Adapt the keyword arguments to your data. Gene names come from
 `adata.var_names`.
 
 For `results/panel.txt`, selection also writes `panel_elbo.tsv`, `panel_elbo.png`,
 `panel_gene_scores.csv`, and `panel_gate_hist.png` in `results/`. Existing result
-files require `overwrite=True`. Plots use library defaults without font settings.
-An existing scVI handoff model is reused; use a new handoff directory for a new
+files require `overwrite=True`. An existing scVI handoff model is reused; use a new handoff directory for a new
 pretraining run or different input data.
 
 Training and selection parameters are explicit keyword arguments. For example,
@@ -104,15 +88,6 @@ result = train_sparse_hierarchical_scanvi(
 
 The training function returns the selected genes, scores, trained model, ELBO
 history, phase summaries, and scVI handoff paths. Use `run_panel_selection` when
-you also want result tables and plots written automatically. Importing `panelvi`
-defers scientific dependencies until they are needed.
+you also want result tables and plots written automatically.
 
-## Lightweight checks
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-These checks cover public imports, collection path resolution, output protection,
-and forwarding of selection arguments with training mocked out. They do not
-convert datasets or launch model training.
+If you find this package helpful, please cite this repository.

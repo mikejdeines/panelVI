@@ -38,4 +38,5 @@ dependencies = [
 notebook = ["jupyter"]
 
 [tool.setuptools]
+package-dir = {"" = "src"}
 packages = ["panelvi"]
