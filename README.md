@@ -4,6 +4,19 @@ Imaging spatial transcriptomics gene panel selection with sparse hierarchical sc
 pretrains scVI, learns gene gates with subclass and cluster supervision, and
 selects a panel using gate scores or a greedy Spearman redundancy penalty.
 
+## Documentation
+
+Browse the [API reference](docs/api/index.rst) and
+[tutorials](docs/tutorials/select-a-panel.rst). To build the HTML documentation
+locally from the repository root, run:
+
+```bash
+python -m pip install -r docs/requirements.txt
+python -m sphinx -W -b html docs build/docs
+```
+
+Open `build/docs/index.html` to view the site.
+
 
 ## Installation
 
